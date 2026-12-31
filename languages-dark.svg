@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="450" height="219" viewBox="0 0 400 195" fill="none" role="img" aria-labelledby="title desc">
 <title id="title">Most used languages</title>
-<desc id="desc">JavaScript 71.6%, Python 12.8%, CSS 5.2%, PowerShell 4.6%, SCSS 2.5%, Other 3.3%</desc>
+<desc id="desc">JavaScript 63.9%, PowerShell 9.5%, Python 9.3%, CSS 7.3%, SCSS 3.0%, Other 7.0%</desc>
 <style>
-  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #fff6e9; }
   .label { font-size: 14px; }
   .value { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .small { font-size: 12px; }
-  .col { font-size: 11px; fill: #7d8590; letter-spacing: 0.04em; }
-  .secondary { fill: #9198a1; }
-  .muted { fill: #7d8590; }
-  .icon { fill: #9198a1; }
+  .col { font-size: 11px; fill: #c6bedc; letter-spacing: 0.04em; }
+  .secondary { fill: #d4d4e3; }
+  .muted { fill: #c6bedc; }
+  .icon { fill: #d4d4e3; }
   .fade { animation: fade 0.45s ease-out both; }
   .grow { transform-box: fill-box; transform-origin: left center; animation: grow 0.9s cubic-bezier(.2,.7,.2,1) 0.15s both; }
   .ring { animation: ring 1.2s cubic-bezier(.2,.7,.2,1) 0.2s both; }
@@ -18,15 +18,39 @@
   @keyframes grow { from { transform: scaleX(0); } }
   @keyframes pop { from { opacity: 0; transform: scale(0.6); } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style><style>
+  text {font-family:Arial,sans-serif}
+  .col {font-size:11px;font-weight:700;fill:#bfaaff;letter-spacing:.45px}
+  .icon {fill:#bfaaff}
+  .value {font-weight:700}
+  </style><defs><linearGradient id="ac-sky" x2="1" y2=".5">
+<stop stop-color="#0e1019"/><stop offset="1" stop-color="#20223b"/>
+</linearGradient></defs>
+  <rect width="400" height="195" rx="13" fill="url(#ac-sky)"/>
+  <g class="signal" transform="translate(344 24)" fill="#bfaaff"><rect style="animation-delay:-0s" x="0" y="-4" width="2" height="8" rx="1"/><rect style="animation-delay:-0.29s" x="4" y="-8" width="2" height="16" rx="1"/><rect style="animation-delay:-0.58s" x="8" y="-12" width="2" height="24" rx="1"/><rect style="animation-delay:-0.8699999999999999s" x="12" y="-7" width="2" height="14" rx="1"/><rect style="animation-delay:-1.16s" x="16" y="-3.5" width="2" height="7" rx="1"/><rect style="animation-delay:-1.45s" x="20" y="-9" width="2" height="18" rx="1"/><rect style="animation-delay:-1.7399999999999998s" x="24" y="-11.5" width="2" height="23" rx="1"/><rect style="animation-delay:-2.03s" x="28" y="-7" width="2" height="14" rx="1"/><rect style="animation-delay:-2.32s" x="32" y="-4" width="2" height="8" rx="1"/></g><style>
+@keyframes signal {0%,100%{transform:scaleY(.58)} 44%{transform:scaleY(1.13)} 70%{transform:scaleY(.82)}}
+.signal rect {transform-box:fill-box;transform-origin:center;animation:signal 2.8s ease-in-out infinite}
+
+@keyframes sweep{0%,15%{transform:translateX(0)}75%,100%{transform:translateX(460px)}}
+.glint{animation:sweep 8s ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <rect x="0.5" y="0.5" width="399" height="194" rx="6" fill="none" stroke="none"/>
 <text x="20" y="28" class="col">MOST USED LANGUAGES</text>
 <mask id="bar"><rect class="grow" x="20" y="48" width="360" height="10" rx="5" fill="#fff"/></mask>
-<g mask="url(#bar)"><rect x="20.00" y="48" width="250.44" height="10" fill="#f1e05a"/><rect x="272.44" y="48" width="44.86" height="10" fill="#3572A5"/><rect x="319.30" y="48" width="18.24" height="10" fill="#663399"/><rect x="339.53" y="48" width="15.99" height="10" fill="#012456"/><rect x="357.52" y="48" width="8.89" height="10" fill="#c6538c"/><rect x="368.41" y="48" width="11.59" height="10" fill="#6e7681"/></g>
-<g transform="translate(20 84)"><g class="fade" style="animation-delay: 200ms"><circle cx="5" cy="6" r="5" fill="#f1e05a"/><text x="16" y="11" class="label">JavaScript <tspan class="secondary">71.6%</tspan></text></g></g>
-<g transform="translate(200 84)"><g class="fade" style="animation-delay: 270ms"><circle cx="5" cy="6" r="5" fill="#3572A5"/><text x="16" y="11" class="label">Python <tspan class="secondary">12.8%</tspan></text></g></g>
-<g transform="translate(20 116)"><g class="fade" style="animation-delay: 340ms"><circle cx="5" cy="6" r="5" fill="#663399"/><text x="16" y="11" class="label">CSS <tspan class="secondary">5.2%</tspan></text></g></g>
-<g transform="translate(200 116)"><g class="fade" style="animation-delay: 410ms"><circle cx="5" cy="6" r="5" fill="#012456"/><text x="16" y="11" class="label">PowerShell <tspan class="secondary">4.6%</tspan></text></g></g>
-<g transform="translate(20 148)"><g class="fade" style="animation-delay: 480ms"><circle cx="5" cy="6" r="5" fill="#c6538c"/><text x="16" y="11" class="label">SCSS <tspan class="secondary">2.5%</tspan></text></g></g>
-<g transform="translate(200 148)"><g class="fade" style="animation-delay: 550ms"><circle cx="5" cy="6" r="5" fill="#6e7681"/><text x="16" y="11" class="label">Other <tspan class="secondary">3.3%</tspan></text></g></g>
-</svg>
+<g mask="url(#bar)"><rect x="20.00" y="48" width="223.80" height="10" fill="#ff996d"/><rect x="245.80" y="48" width="33.27" height="10" fill="#bfaaff"/><rect x="281.07" y="48" width="32.47" height="10" fill="#80dfdc"/><rect x="315.54" y="48" width="25.54" height="10" fill="#bad99f"/><rect x="343.08" y="48" width="10.38" height="10" fill="#ed8fb7"/><rect x="355.46" y="48" width="24.54" height="10" fill="#8491bb"/></g>
+<g transform="translate(20 84)"><g class="fade" style="animation-delay: 200ms"><circle cx="5" cy="6" r="5" fill="#ff996d"/><text x="16" y="11" class="label">JavaScript <tspan class="secondary">63.9%</tspan></text></g></g>
+<g transform="translate(200 84)"><g class="fade" style="animation-delay: 270ms"><circle cx="5" cy="6" r="5" fill="#bfaaff"/><text x="16" y="11" class="label">PowerShell <tspan class="secondary">9.5%</tspan></text></g></g>
+<g transform="translate(20 116)"><g class="fade" style="animation-delay: 340ms"><circle cx="5" cy="6" r="5" fill="#80dfdc"/><text x="16" y="11" class="label">Python <tspan class="secondary">9.3%</tspan></text></g></g>
+<g transform="translate(200 116)"><g class="fade" style="animation-delay: 410ms"><circle cx="5" cy="6" r="5" fill="#bad99f"/><text x="16" y="11" class="label">CSS <tspan class="secondary">7.3%</tspan></text></g></g>
+<g transform="translate(20 148)"><g class="fade" style="animation-delay: 480ms"><circle cx="5" cy="6" r="5" fill="#ed8fb7"/><text x="16" y="11" class="label">SCSS <tspan class="secondary">3.0%</tspan></text></g></g>
+<g transform="translate(200 148)"><g class="fade" style="animation-delay: 550ms"><circle cx="5" cy="6" r="5" fill="#8491bb"/><text x="16" y="11" class="label">Other <tspan class="secondary">7.0%</tspan></text></g></g>
+<defs>
+<linearGradient id="glint">
+<stop stop-color="white" stop-opacity="0"/><stop offset=".55" stop-color="white" stop-opacity=".5"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="meter"><rect x="20" y="48" width="360" height="10" rx="5"/></clipPath>
+</defs>
+<g clip-path="url(#meter)"><rect class="glint" x="-70" y="48" width="88" height="10" fill="url(#glint)"/></g></svg>
