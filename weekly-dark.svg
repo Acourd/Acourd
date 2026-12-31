@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="450" height="219" viewBox="0 0 400 195" fill="none" role="img" aria-labelledby="title desc">
 <title id="title">Weekly rhythm</title>
-<desc id="desc">Contributions per weekday over the last 12 months (420 in total): Mon 36, Tue 40, Wed 77, Thu 119, Fri 82, Sat 47, Sun 19. Busiest: Thu. Quietest: Sun. On weekdays: 84%.</desc>
+<desc id="desc">Contributions per weekday over the last 12 months (423 in total): Mon 36, Tue 40, Wed 80, Thu 119, Fri 82, Sat 47, Sun 19. Busiest: Thu. Quietest: Sun. On weekdays: 84%.</desc>
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #fff6e9; }
   .label { font-size: 14px; }
@@ -17,7 +17,7 @@
   @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
   @keyframes grow { from { transform: scaleX(0); } }
   @keyframes pop { from { opacity: 0; transform: scale(0.6); } }
-  @media (prefers-reduced-motion: reduce) { .fade,.grow,.ring,.pop,.year,.all,.rise { animation: none !important; } }
+  
   .rise { transform-box: fill-box; transform-origin: bottom; animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes rise { from { transform: scaleY(0); } }
 </style><style>
@@ -33,35 +33,16 @@
 @keyframes signal {0%,100%{transform:scaleY(.58)} 44%{transform:scaleY(1.13)} 70%{transform:scaleY(.82)}}
 .signal rect {transform-box:fill-box;transform-origin:center;animation:signal 2.8s ease-in-out infinite}
 
-@keyframes breathe{50%{opacity:.95;stroke-width:1.7}}
-@media (prefers-reduced-motion:reduce){
-  .beacon{animation:breathe 4s ease-in-out infinite}
-}
 @keyframes sweep{0%,15%{transform:translateX(0)}75%,100%{transform:translateX(460px)}}
 .glint{animation:sweep 8s ease-in-out infinite}
 
-@media (prefers-reduced-motion:reduce){
-  /* Keep a low-amplitude pulse without the meteor, orbit or travelling reflection. */
-  .meteor,.satellite,.glint,.rim{animation:none!important}
-  .dust,.halo{animation-name:quietLight;animation-duration:7s}
-  .ridge{animation-name:quietRidge;animation-duration:12s}
-  .signal rect{animation-name:quietSignal;animation-duration:4s}
-  .strand{animation-name:quietStrand;animation-duration:8s}
-}
-@keyframes quietLight{50%{opacity:.55}}
-@keyframes quietRidge{50%{transform:translateY(-2px)}}
-@keyframes quietSignal{50%{transform:scaleY(.56);opacity:.56}}
-@keyframes quietStrand{
-  0%,100%{transform:translateY(1.8px);opacity:.98}
-  50%{transform:translateY(-1.8px);opacity:.46}
-}
 </style>
 <rect x="0.5" y="0.5" width="399" height="194" rx="6" fill="none" stroke="none"/>
 <text x="20" y="28" class="col">WEEKLY RHYTHM</text>
 <line x1="20" y1="166.5" x2="240" y2="166.5" stroke="#37384f"/>
 <path class="rise" style="animation-delay: 200ms" d="M26.714285714285715 166V136.11764705882354Q26.714285714285715 132.11764705882354 30.714285714285715 132.11764705882354H40.714285714285715Q44.714285714285715 132.11764705882354 44.714285714285715 136.11764705882354V166Z" fill="#9666a0"/><text x="35.714285714285715" y="184" text-anchor="middle" class="small secondary">Mon</text>
 <path class="rise" style="animation-delay: 260ms" d="M58.142857142857146 166V132.35294117647058Q58.142857142857146 128.35294117647058 62.142857142857146 128.35294117647058H72.14285714285714Q76.14285714285714 128.35294117647058 76.14285714285714 132.35294117647058V166Z" fill="#9666a0"/><text x="67.14285714285714" y="184" text-anchor="middle" class="small secondary">Tue</text>
-<path class="rise" style="animation-delay: 320ms" d="M89.57142857142857 166V97.52941176470588Q89.57142857142857 93.52941176470588 93.57142857142857 93.52941176470588H103.57142857142857Q107.57142857142857 93.52941176470588 107.57142857142857 97.52941176470588V166Z" fill="#e17d85"/><text x="98.57142857142857" y="184" text-anchor="middle" class="small secondary">Wed</text>
+<path class="rise" style="animation-delay: 320ms" d="M89.57142857142857 166V94.70588235294117Q89.57142857142857 90.70588235294117 93.57142857142857 90.70588235294117H103.57142857142857Q107.57142857142857 90.70588235294117 107.57142857142857 94.70588235294117V166Z" fill="#e17d85"/><text x="98.57142857142857" y="184" text-anchor="middle" class="small secondary">Wed</text>
 <path class="rise" style="animation-delay: 380ms" d="M120.99999999999999 166V58Q120.99999999999999 54 124.99999999999999 54H135Q139 54 139 58V166Z" fill="#ffb274"/><text x="130" y="184" text-anchor="middle" class="small secondary">Thu</text>
 <path class="rise" style="animation-delay: 440ms" d="M152.42857142857144 166V92.82352941176471Q152.42857142857144 88.82352941176471 156.42857142857144 88.82352941176471H166.42857142857144Q170.42857142857144 88.82352941176471 170.42857142857144 92.82352941176471V166Z" fill="#e17d85"/><text x="161.42857142857144" y="184" text-anchor="middle" class="small secondary">Fri</text>
 <path class="rise" style="animation-delay: 500ms" d="M183.85714285714286 166V125.76470588235294Q183.85714285714286 121.76470588235294 187.85714285714286 121.76470588235294H197.85714285714286Q201.85714285714286 121.76470588235294 201.85714285714286 125.76470588235294V166Z" fill="#9666a0"/><text x="192.85714285714286" y="184" text-anchor="middle" class="small secondary">Sat</text>
