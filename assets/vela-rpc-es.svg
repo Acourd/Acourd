@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 176" width="510" height="176">
+<title>vela-rpc</title>
+<defs>
+<clipPath id="frame"><rect width="100%" height="100%" rx="16"/></clipPath>
+<linearGradient id="sky" x2="1" y2=".5"><stop stop-color="#0e1019"/><stop offset="1" stop-color="#20223b"/></linearGradient>
+</defs>
+<g clip-path="url(#frame)" font-family="Arial, sans-serif" fill="#fff6e9">
+<rect width="100%" height="100%" fill="url(#sky)"/>
+
+<g transform="translate(421 88)" stroke="#bfaaff" stroke-width="1.25" fill="none">
+<style>
+@keyframes signal {0%,100%{transform:scaleY(.58)} 44%{transform:scaleY(1.13)} 70%{transform:scaleY(.82)}}
+.signal rect {transform-box:fill-box;transform-origin:center;animation:signal 2.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.85,1.06) rotate(13deg)}}
+  .strand{animation:pulse 8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><g class="strand" style="animation-delay:-1.00s"><ellipse rx="18" ry="57" transform="rotate(0)"/></g><g class="strand" style="animation-delay:-1.19s"><ellipse rx="18" ry="57" transform="rotate(9)"/></g><g class="strand" style="animation-delay:-1.38s"><ellipse rx="18" ry="57" transform="rotate(18)"/></g><g class="strand" style="animation-delay:-1.57s"><ellipse rx="18" ry="57" transform="rotate(27)"/></g><g class="strand" style="animation-delay:-1.76s"><ellipse rx="18" ry="57" transform="rotate(36)"/></g><g class="strand" style="animation-delay:-1.95s"><ellipse rx="18" ry="57" transform="rotate(45)"/></g><g class="strand" style="animation-delay:-2.14s"><ellipse rx="18" ry="57" transform="rotate(54)"/></g><g class="strand" style="animation-delay:-2.33s"><ellipse rx="18" ry="57" transform="rotate(63)"/></g><g class="strand" style="animation-delay:-2.52s"><ellipse rx="18" ry="57" transform="rotate(72)"/></g><g class="strand" style="animation-delay:-2.71s"><ellipse rx="18" ry="57" transform="rotate(81)"/></g><g class="strand" style="animation-delay:-2.90s"><ellipse rx="18" ry="57" transform="rotate(90)"/></g><g class="strand" style="animation-delay:-3.09s"><ellipse rx="18" ry="57" transform="rotate(99)"/></g><g class="strand" style="animation-delay:-3.28s"><ellipse rx="18" ry="57" transform="rotate(108)"/></g><g class="strand" style="animation-delay:-3.47s"><ellipse rx="18" ry="57" transform="rotate(117)"/></g><g class="strand" style="animation-delay:-3.66s"><ellipse rx="18" ry="57" transform="rotate(126)"/></g><g class="strand" style="animation-delay:-3.85s"><ellipse rx="18" ry="57" transform="rotate(135)"/></g><g class="strand" style="animation-delay:-4.04s"><ellipse rx="18" ry="57" transform="rotate(144)"/></g><g class="strand" style="animation-delay:-4.23s"><ellipse rx="18" ry="57" transform="rotate(153)"/></g><g class="strand" style="animation-delay:-4.42s"><ellipse rx="18" ry="57" transform="rotate(162)"/></g><g class="strand" style="animation-delay:-4.61s"><ellipse rx="18" ry="57" transform="rotate(171)"/></g>
+</g>
+<path d="M31 38h20m-7 -7 7 7-7 7" transform="rotate(-45 41 38)" stroke="#bfaaff" stroke-width="2.6" fill="none"/>
+<text x="29" y="99" font-size="39" font-weight="bold" letter-spacing="-1.6">vela-rpc</text>
+<text x="30" y="136" font-size="20" fill="#d4d4e3">Actividad de IA en Discord</text>
+</g></svg>

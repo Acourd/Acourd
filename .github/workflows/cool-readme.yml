@@ -15,13 +15,22 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.CARDS_TOKEN }}
+
+      - name: Check access for extended statistics
+        id: access
+        env:
+          GH_TOKEN: ${{ secrets.CARDS_TOKEN }}
+        run: |
+          if [[ -n "$GH_TOKEN" ]] && gh api user --silent; then
+            echo "extended=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::CARDS_TOKEN unavailable. Using public activity only."
+          fi
 
       - name: Generate Cool README Cards
         uses: pedrocatalao/github-cool-readme@v1
         with:
-          token: ${{ secrets.CARDS_TOKEN }}
+          token: ${{ steps.access.outputs.extended == 'true' && secrets.CARDS_TOKEN || github.token }}
           output: ${{ runner.temp }}/cards
 
       - name: Generate Contribution Snake Animation
@@ -32,18 +41,21 @@ jobs:
             ${{ runner.temp }}/cards/github-snake.svg
             ${{ runner.temp }}/cards/github-snake-dark.svg?palette=github-dark&color_snake=#64d2ff&color_dots=#161b22,#0e4429,#006d32,#26a641,#39d353
 
-      # Publish all generated SVGs to orphan 'cards' branch
+      - name: Apply Acourd activity theme
+        run: node scripts/theme.mjs "$RUNNER_TEMP/cards"
+
+      # Publish all generated SVGs to the 'cards' branch
       - name: Publish to cards branch
         run: |
-          git fetch --quiet --depth 1 origin cards:refs/remotes/origin/cards 2>/dev/null || true
-          git switch --quiet --orphan cards
+          git fetch --quiet --depth 1 origin cards:refs/remotes/origin/cards
+          git switch --quiet --create cards origin/cards
           cp "$RUNNER_TEMP"/cards/*.svg .
           git add -- *.svg
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit --quiet -m 'Update README cards and snake telemetry'
-          if git rev-parse --quiet --verify origin/cards >/dev/null && git diff --quiet origin/cards HEAD; then
+          if git diff --cached --quiet; then
             echo "No changes"
             exit 0
           fi
-          git push --force origin cards
+          git commit --quiet -m 'Update README cards and snake telemetry'
+          git push origin cards
