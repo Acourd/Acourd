@@ -13,21 +13,6 @@
 .signal rect {transform-box:fill-box;transform-origin:center;animation:signal 2.8s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(.85,1.06) rotate(13deg)}}
   .strand{animation:pulse 8s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){
-  /* Keep a low-amplitude pulse without the meteor, orbit or travelling reflection. */
-  .meteor,.satellite,.glint,.rim{animation:none!important}
-  .dust,.halo{animation-name:quietLight;animation-duration:7s}
-  .ridge{animation-name:quietRidge;animation-duration:12s}
-  .signal rect{animation-name:quietSignal;animation-duration:4s}
-  .strand{animation-name:quietStrand;animation-duration:8s}
-}
-@keyframes quietLight{50%{opacity:.55}}
-@keyframes quietRidge{50%{transform:translateY(-2px)}}
-@keyframes quietSignal{50%{transform:scaleY(.56);opacity:.56}}
-@keyframes quietStrand{
-  0%,100%{transform:translateY(1.8px);opacity:.98}
-  50%{transform:translateY(-1.8px);opacity:.46}
-}
 </style><g class="strand" style="animation-delay:-1.00s"><ellipse rx="18" ry="57" transform="rotate(0)"/></g><g class="strand" style="animation-delay:-1.19s"><ellipse rx="18" ry="57" transform="rotate(9)"/></g><g class="strand" style="animation-delay:-1.38s"><ellipse rx="18" ry="57" transform="rotate(18)"/></g><g class="strand" style="animation-delay:-1.57s"><ellipse rx="18" ry="57" transform="rotate(27)"/></g><g class="strand" style="animation-delay:-1.76s"><ellipse rx="18" ry="57" transform="rotate(36)"/></g><g class="strand" style="animation-delay:-1.95s"><ellipse rx="18" ry="57" transform="rotate(45)"/></g><g class="strand" style="animation-delay:-2.14s"><ellipse rx="18" ry="57" transform="rotate(54)"/></g><g class="strand" style="animation-delay:-2.33s"><ellipse rx="18" ry="57" transform="rotate(63)"/></g><g class="strand" style="animation-delay:-2.52s"><ellipse rx="18" ry="57" transform="rotate(72)"/></g><g class="strand" style="animation-delay:-2.71s"><ellipse rx="18" ry="57" transform="rotate(81)"/></g><g class="strand" style="animation-delay:-2.90s"><ellipse rx="18" ry="57" transform="rotate(90)"/></g><g class="strand" style="animation-delay:-3.09s"><ellipse rx="18" ry="57" transform="rotate(99)"/></g><g class="strand" style="animation-delay:-3.28s"><ellipse rx="18" ry="57" transform="rotate(108)"/></g><g class="strand" style="animation-delay:-3.47s"><ellipse rx="18" ry="57" transform="rotate(117)"/></g><g class="strand" style="animation-delay:-3.66s"><ellipse rx="18" ry="57" transform="rotate(126)"/></g><g class="strand" style="animation-delay:-3.85s"><ellipse rx="18" ry="57" transform="rotate(135)"/></g><g class="strand" style="animation-delay:-4.04s"><ellipse rx="18" ry="57" transform="rotate(144)"/></g><g class="strand" style="animation-delay:-4.23s"><ellipse rx="18" ry="57" transform="rotate(153)"/></g><g class="strand" style="animation-delay:-4.42s"><ellipse rx="18" ry="57" transform="rotate(162)"/></g><g class="strand" style="animation-delay:-4.61s"><ellipse rx="18" ry="57" transform="rotate(171)"/></g>
 </g>
 <path d="M31 38h20m-7 -7 7 7-7 7" transform="rotate(-45 41 38)" stroke="#bfaaff" stroke-width="2.6" fill="none"/>
