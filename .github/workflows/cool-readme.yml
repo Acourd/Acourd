@@ -14,35 +14,35 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Check access for extended statistics
         id: access
         env:
           GH_TOKEN: ${{ secrets.CARDS_TOKEN }}
-        run: |
-          if [[ -n "$GH_TOKEN" ]] && gh api user --silent; then
-            echo "extended=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::CARDS_TOKEN unavailable. Using public activity only."
-          fi
+        run: node scripts/private-activity.mjs check
 
       - name: Generate Cool README Cards
-        uses: pedrocatalao/github-cool-readme@v1
+        uses: pedrocatalao/github-cool-readme@96c8f6e66790ff2456dd547aa7cc5cbf04d2065a # v1
         with:
           token: ${{ steps.access.outputs.extended == 'true' && secrets.CARDS_TOKEN || github.token }}
           output: ${{ runner.temp }}/cards
 
       - name: Generate Contribution Snake Animation
-        uses: Platane/snk/svg-only@v3
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: Acourd
+          github_token: ${{ steps.access.outputs.extended == 'true' && secrets.CARDS_TOKEN || github.token }}
           outputs: |
             ${{ runner.temp }}/cards/github-snake.svg
             ${{ runner.temp }}/cards/github-snake-dark.svg?palette=github-dark&color_snake=#64d2ff&color_dots=#161b22,#0e4429,#006d32,#26a641,#39d353
 
       - name: Apply Acourd activity theme
         run: node scripts/theme.mjs "$RUNNER_TEMP/cards"
+
+      - name: Check that generated cards do not name private repositories
+        if: steps.access.outputs.extended == 'true'
+        run: node scripts/private-activity.mjs verify
 
       # Publish all generated SVGs to the 'cards' branch
       - name: Publish to cards branch
