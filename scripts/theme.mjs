@@ -14,7 +14,7 @@ const sky=`<defs><linearGradient id="ac-sky" x2="1" y2=".5">
 const wave=(x,y,color)=>`<g class="signal" transform="translate(${x} ${y})" fill="${color}">${[8,16,24,14,7,18,23,14,8].map((h,i)=>
   `<rect style="animation-delay:-${i*.29}s" x="${i*4}" y="${-h/2}" width="2" height="${h}" rx="1"/>`).join('')}</g>`
 const orbit=`<g fill="none" stroke="#ffad82" stroke-width=".8">
-<circle cx="306" cy="112" r="53" opacity=".4" stroke-dasharray="2 5"/>
+<circle cx="306" cy="112" class="beacon" r="53" opacity=".4" stroke-dasharray="2 5"/>
 <ellipse cx="306" cy="112" rx="72" ry="23" transform="rotate(-32 306 112)" opacity=".55"/>
 ${satellite(306,112,72,23,-32,3.2,'#ff996d',16)}</g>`
 const gleam=`<defs>
@@ -26,6 +26,10 @@ const gleam=`<defs>
 </defs>
 <g clip-path="url(#meter)"><rect class="glint" x="-70" y="48" width="88" height="10" fill="url(#glint)"/></g>`
 const rhythm=motion(`
+@keyframes breathe{50%{opacity:.95;stroke-width:1.7}}
+@media (prefers-reduced-motion:reduce){
+  .beacon{animation:breathe 4s ease-in-out infinite}
+}
 @keyframes sweep{0%,15%{transform:translateX(0)}75%,100%{transform:translateX(460px)}}
 .glint{animation:sweep 8s ease-in-out infinite}
 `)
@@ -43,6 +47,9 @@ function record(name,svg){
 
 for(const name of ['summary','languages','weekly','contributions']){
   let svg=read(name,'0 0 400 195')
+  // Limit the upstream motion reset to the data transitions, leaving our accents independent.
+  svg=svg.replace(/(@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*)\*/,
+    '$1.fade,.grow,.ring,.pop,.year,.all,.rise')
   const colors={'#f0f6fc':'#fff6e9','#9198a1':'#d4d4e3','#7d8590':'#c6bedc',
     '#3d444d':'#37384f','#4493f8':accents[0],
     '#0e4429':levels[1],'#006d32':levels[2],'#26a641':levels[3],'#39d353':levels[4]}
@@ -91,7 +98,13 @@ ${levels.map((c,i)=>`<rect class="legend" x="${717+i*19}" y="-46" width="14" hei
   g g text{display:none}
   .legend{transform:translate(-800px,32px) scale(2)}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes activityPulse{50%{opacity:.48}}
+@media (prefers-reduced-motion:reduce){
+  .s,.u,.c{animation:none!important}
+  .c[class*=" c"]{animation:activityPulse 5s ease-in-out infinite!important}
+  .c:nth-child(3n){animation-delay:-1.7s!important}
+  .c:nth-child(3n+1){animation-delay:-3.4s!important}
+}
 </style>`
 // Keep the collection bar inside the rounded panel throughout the cycle.
 snake=snake.replace(/(<rect class="u [^>]*?)y="144"/g,'$1y="126"')
